@@ -1,0 +1,52 @@
+LOGIN
+--------------------------------------------------------------------------
+Request:
+$ curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"spnayakshubh97@gmail.com","password":"password123"}'
+
+Response:
+{"message":"OTP sent","loginSessionId":"6ptp5oo"}
+
+_________________________________________________________________________________________________________________________________________________________________
+
+
+VERIFY OTP
+--------------------------------------------------------------------------
+Request:
+$ curl -i -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"6ptp5oo","otp":"700293"}'
+
+Response:
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Set-Cookie: session_token=6ptp5oo; Max-Age=900; Path=/; Expires=Wed, 25 Mar 2026 17:41:20 GMT; HttpOnly; SameSite=Lax
+Content-Type: application/json; charset=utf-8
+Content-Length: 48
+ETag: W/"30-fMgH6WiKzesylKhA4vNqhsTS4CY"
+Date: Wed, 25 Mar 2026 17:26:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"OTP verified","sessionId":"6ptp5oo"}
+
+_________________________________________________________________________________________________________________________________________________________________
+
+GET TOKEN
+--------------------------------------------------------------------------
+Request:
+$ curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNwbmF5YWtzaHViaDk3QGdtYWlsLmNvbSIsInNlc3Npb25JZCI6IjZwdHA1b28iLCJpYXQiOjE3NzQ0NTk2MDAsImV4cCI6MTc3NDQ2MDUwMH0.RXXNBI7y4qNqR-Tds8I76qCvKhSVM8BJXlOr1HOG60I","expires_in":900}
+
+_________________________________________________________________________________________________________________________________________________________________
+
+GET TOKEN
+--------------------------------------------------------------------------
+Request:
+$ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNwbmF5YWtzaHViaDk3QGdtYWlsLmNvbSIsInNlc3Npb25JZCI6IjZwdHA1b28iLCJpYXQiOjE3NzQ0NTk2MDAsImV4cCI6MTc3NDQ2MDUwMH0.RXXNBI7y4qNqR-Tds8I76qCvKhSVM8BJXlOr1HOG60I" http://localhost:3000/protected
+
+Response:
+{"message":"Access granted","user":{"email":"spnayakshubh97@gmail.com","sessionId":"6ptp5oo","iat":1774459600,"exp":1774460500},"success_flag":"FLAG-c3BuYXlha3NodWJoOTdAZ21haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"}
